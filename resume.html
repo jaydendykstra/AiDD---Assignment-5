@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- I set up the basic HTML structure for the resume page -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume • Personal Webpage Showcase</title>
+  <!-- I used the same Google Fonts for consistency across all pages -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- I created the same header navigation with the Resume link marked as active -->
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Home">
+      <span class="logo">J</span>
+      <span class="brand-text">Jayden Dykstra</span>
+    </a>
+    <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav id="primary-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <!-- I marked the Resume link as active to show which page the user is on -->
+        <li><a class="active" href="resume.html">Resume</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html" class="btn btn-primary">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- I created a comprehensive resume page to showcase my professional background -->
+  <main class="container section">
+    <header class="section-header">
+      <h1>Resume</h1>
+      <p>Experience, education, and skills.</p>
+    </header>
+
+    <section class="resume">
+      <!-- I created a contact header with my name and contact information -->
+      <div class="resume-contact-header">
+        <h2 class="resume-name">JAYDEN DYKSTRA</h2>
+        <div class="contact-info">
+          <span><a href="mailto:jdykstr@iu.edu">jdykstr@iu.edu</a></span>
+          <span><a href="tel:+13178351575">317-835-1575</a></span>
+          <span><a href="https://www.linkedin.com/in/jayden-dykstra" target="_blank" rel="noopener">LinkedIn</a></span>
+        </div>
+      </div>
+
+      <!-- I organized my education section to highlight my academic achievements -->
+      <h2>Education</h2>
+      <div class="resume-item">
+        <h3>Indiana University, Kelley School of Business — Bloomington, IN</h3>
+        <p class="meta">Master of Science in Information Systems • May 2026</p>
+        <ul>
+          <li>Certificate in Business Foundations (Summer 2025): Coursework in strategy, finance, accounting, operations, marketing, and quantitative methods; earned GPA: 3.00</li>
+          <li>Graduate Assistantship: Awarded based on academic achievement</li>
+          <li>MSIS Student Ambassador: Selected to represent the program to prospective students, communicate program value, field questions, and coordinate sessions, strengthening engagement</li>
+        </ul>
+      </div>
+      <div class="resume-item">
+        <h3>Indiana University, Luddy School of Informatics, Computing, and Engineering — Bloomington, IN</h3>
+        <p class="meta">Bachelor of Science in Informatics; Minors: Human-Centered Computing, Web Design & Development • May 2024 • GPA: 3.64/4.00</p>
+        <ul>
+          <li>Recipient of 21st Century and IU Groups Scholarships: Awarded for academic excellence and leadership potential</li>
+          <li>Luddy Store Team Member: Support students and faculty across inventory, order fulfillment, and multi-channel inquires to ensure a smooth service experience</li>
+        </ul>
+      </div>
+
+      <!-- I detailed my work experience to show my professional skills -->
+      <h2>Experience</h2>
+      <div class="resume-item">
+        <h3>Geek Squad — Avon, IN</h3>
+        <p class="meta">Consultation Agent • August 2024 – Present</p>
+        <ul>
+          <li>Diagnose hardware and software issues through targeted questions and clear documentation, resolving most problems in a single visit</li>
+          <li>Maintain end-to-end repair records across check-in, bench, service updates, and checkout, ensuring clean handoffs and a smooth customer experience</li>
+          <li>Repair and configure laptops, desktops, all-in-ones, phones, and tablets within 24 hours for before-close check-ins, outperforming the 24-48 hour quote while managing a high-volume service queue</li>
+        </ul>
+      </div>
+      <div class="resume-item">
+        <h3>Asset Living — Bloomington, IN</h3>
+        <p class="meta">Community Assistant • May 2025 – August 2025</p>
+        <ul>
+          <li>Conducted tours and executed error-free leases and updates for new and existing residents, ensuring compliance and a smooth move-in and renewal experience</li>
+          <li>Delivered prompt support by resolving issues within 24 hours, upholding community policies and enhancing resident experience</li>
+          <li>Launched resident events and targeted outreach, driving double-digit increases in weekly office and amenity foot traffic, strengthening community retention</li>
+        </ul>
+      </div>
+
+      <!-- I highlighted my main academic project to show my technical capabilities -->
+      <h2>Academic Projects</h2>
+      <div class="resume-item">
+        <h3>SustainaBite: Gamified Sustainability Tracker</h3>
+        <p class="meta">August 2023 – May 2024</p>
+        <ul>
+          <li>Tackled about 3.2 oz per student per meal of dining-hall waste by collaborating to design and launch a gamified web app with real-time waste tracking and gamified incentives that promoted sustainable habits</li>
+          <li>Led development of the interactive dashboard, notification center, and leaderboard using HTML/CSS, JavaScript, PHP, and SQL, while collaborating on additional features, delivering instant feedback on waste metrics</li>
+          <li>Led unit, integration, and user acceptance testing with student users, iterating on findings to improve usability and engagement</li>
+        </ul>
+      </div>
+
+      <!-- I organized my technical skills to show my programming and tool expertise -->
+      <h2>Technical Skills</h2>
+      <div class="resume-item">
+        <ul class="technical-skills">
+          <li><strong>Programming:</strong> Python, Java, JavaScript, PHP, SQL, HTML, CSS</li>
+          <li><strong>Frameworks/Tools:</strong> Microsoft Office, GitHub, Figma, Adobe XD, Illustrator, Photoshop</li>
+          <li><strong>User Research:</strong> Usability Testing, Interviews, Surveys, Card Sorting, Contextual Inquiry, Co-Design</li>
+          <li><strong>Client Platforms:</strong> Windows, macOS, iOS, Android</li>
+          <li><strong>Coursework/In Progress:</strong> SAP ERP, AI, BPMN</li>
+        </ul>
+      </div>
+
+      <!-- I listed my professional certifications to show continuous learning -->
+      <h2>Certifications</h2>
+      <div class="resume-item">
+        <ul class="certifications">
+          <li><strong>Google Cybersecurity Certificate</strong> • October 2024 • Credential ID: H8HP1AFPIGE5</li>
+          <li><strong>Microsoft IT Support Specialist Specialization</strong> • October 2024 • Credential ID: QU1YFD1XP5IL</li>
+          <li><strong>Google IT Support Specialization</strong> • August 2024 • Credential ID: Z9QNP3233RNK</li>
+        </ul>
+      </div>
+
+      <!-- I added personal interests to show my personality -->
+      <h2>Additional</h2>
+      <div class="resume-item">
+        <p class="additional-info">Sneaker Collector | Theater & Film | Marvel & DC Universe Fan | Rap Music Enthusiast</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- I used the same footer as other pages for consistency -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Jayden Dykstra</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="https://github.com/jayden-dykstra" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jayden-dykstra" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:jdykstr@iu.edu">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- I linked the JavaScript file to maintain functionality across pages -->
+  <script src="script.js"></script>
+</body>
+</html>
+
+
