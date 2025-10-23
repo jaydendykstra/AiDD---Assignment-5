@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- I set up the basic HTML structure with proper meta tags for responsive design -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Personal Webpage Showcase{% endblock %}</title>
+  <!-- I used Google Fonts to make the text look more professional -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('css_files', filename='style.css') }}" />
+</head>
+<body>
+  <!-- I created a header with my name and navigation menu -->
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="Home">
+      <span class="logo">J</span>
+      <span class="brand-text">Jayden Dykstra</span>
+    </a>
+    <!-- I added a mobile menu button for smaller screens -->
+    <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav id="primary-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="active"{% endif %}>About</a></li>
+        <li><a href="{{ url_for('resume') }}" {% if request.endpoint == 'resume' %}class="active"{% endif %}>Resume</a></li>
+        <li><a href="{{ url_for('projects') }}" {% if request.endpoint == 'projects' %}class="active"{% endif %}>Projects</a></li>
+        <li><a href="{{ url_for('contact') }}" class="btn btn-primary" {% if request.endpoint == 'contact' %}class="active btn btn-primary"{% endif %}>Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- I created a footer with my contact information and social links -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Jayden Dykstra</p>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="https://github.com/jayden-dykstra" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/jayden-dykstra" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:jdykstr@iu.edu">Email</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- I linked my JavaScript file to add interactive functionality -->
+  <script src="{{ url_for('js_files', filename='script.js') }}"></script>
+</body>
+</html>

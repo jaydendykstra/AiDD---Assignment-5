@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Contact • Personal Webpage Showcase{% endblock %}
+
+{% block content %}
+  <!-- I created a contact page with a form for visitors to reach out to me -->
+  <main class="container section">
+    <header class="section-header">
+      <h1>Contact</h1>
+      <p>Have a question or opportunity? Let's talk.</p>
+      <div style="margin-top: 1rem;">
+        <a href="{{ url_for('add_project') }}" class="btn btn-primary" style="margin-right: 1rem;">Add New Project</a>
+        <a href="{{ url_for('projects') }}" class="btn btn-ghost">View Projects</a>
+      </div>
+    </header>
+
+    <!-- I created a comprehensive contact form with validation -->
+    <form id="contactForm" class="form" action="{{ url_for('contact') }}" method="post" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label for="firstName">First Name</label>
+          <input id="firstName" name="firstName" type="text" required />
+          <p class="error" id="firstNameError" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name</label>
+          <input id="lastName" name="lastName" type="text" required />
+          <p class="error" id="lastNameError" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" required />
+          <p class="error" id="emailError" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required minlength="8" />
+          <p class="error" id="passwordError" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" required minlength="8" />
+          <p class="error" id="confirmPasswordError" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="How can I help?"></textarea>
+        </div>
+      </div>
+
+      <!-- I added form action buttons for submitting and clearing the form -->
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Send Message</button>
+        <button class="btn btn-ghost" type="reset">Clear Form</button>
+      </div>
+    </form>
+  </main>
+
+  <style>
+    .btn-ghost {
+      background: transparent;
+      color: #6b7280;
+      border: 2px solid #d1d5db;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-ghost:hover {
+      background: #f9fafb;
+      border-color: #9ca3af;
+      color: #374151;
+    }
+  </style>
+{% endblock %}

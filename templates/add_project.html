@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Add Project • Personal Webpage Showcase{% endblock %}
+
+{% block content %}
+  <!-- Add new project page -->
+  <main class="container section">
+    <header class="section-header">
+      <h1>Add New Project</h1>
+      <p>Add a new project to your portfolio.</p>
+    </header>
+
+    <!-- Add project form -->
+    <form id="addProjectForm" class="form" action="{{ url_for('add_project') }}" method="post" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label for="title">Project Title</label>
+          <input id="title" name="title" type="text" required placeholder="Enter project title" />
+          <p class="error" id="titleError" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="description">Project Description</label>
+          <textarea id="description" name="description" rows="5" required placeholder="Describe your project in detail..."></textarea>
+          <p class="error" id="descriptionError" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="image_filename">Image Filename</label>
+          <input id="image_filename" name="image_filename" type="text" required placeholder="e.g., project1.svg, image.jpg" />
+          <p class="help-text">Enter the filename of the image from your images folder (e.g., project1.svg, jayden-001.jpg)</p>
+          <p class="error" id="imageFilenameError" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Available images reference -->
+      <div class="form-row">
+        <div class="field">
+          <label>Available Images in Images Folder:</label>
+          <div class="image-reference">
+            <p>Available images: project1.svg, project2.svg, jayden-001.jpg, jayden-003.jpg, jayden-046.jpg, jayden-061.jpg, jayden-090.jpg, jayden-092.jpg, jayden-124.jpg, jayden-127.jpg, noise.svg, profile.svg</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form action buttons -->
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Add Project</button>
+        <a href="{{ url_for('projects') }}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <style>
+    .help-text {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .image-reference {
+      background: var(--warm-light);
+      padding: 1rem;
+      border-radius: 0.5rem;
+      margin-top: 0.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .image-reference p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    
+    .form-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      justify-content: flex-end;
+    }
+    
+    .btn-ghost {
+      background: var(--warm-light);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.8rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-ghost:hover {
+      background: var(--surface);
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      .form-actions {
+        justify-content: center;
+        flex-direction: column;
+      }
+    }
+  </style>
+{% endblock %}

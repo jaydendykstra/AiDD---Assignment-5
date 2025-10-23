@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block title %}Projects • Personal Webpage Showcase{% endblock %}
+
+{% block content %}
+  <!-- Projects page displaying projects from database -->
+  <main class="container section">
+    <header class="section-header">
+      <h1>Projects</h1>
+      <p>Selected work with descriptions and links.</p>
+      <div class="section-actions">
+        <a href="{{ url_for('add_project') }}" class="btn btn-primary">Add New Project</a>
+      </div>
+    </header>
+
+    {% if projects %}
+      <!-- Projects table with your aesthetic -->
+      <div class="projects-table-container">
+        <table class="projects-table">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for project in projects %}
+            <tr>
+              <td class="project-cell">
+        <div class="project-image">
+                  <img src="{{ url_for('images_files', filename=project.image_filename) }}" 
+                       alt="{{ project.title }}" />
+          </div>
+                <div class="project-title">
+                  <h3>{{ project.title }}</h3>
+        </div>
+              </td>
+              <td class="description-cell">
+                <p>{{ project.description }}</p>
+              </td>
+              <td class="actions-cell">
+                <a href="{{ url_for('delete_project', project_id=project.id) }}" 
+                   class="btn btn-danger" 
+                   onclick="return confirm('Are you sure you want to delete this project?')">
+                  Delete
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+          </div>
+    {% else %}
+      <!-- No projects message matching your design -->
+      <div class="empty-state">
+        <h3>No projects found</h3>
+        <p>Get started by adding your first project!</p>
+        <a href="{{ url_for('add_project') }}" class="btn btn-primary">Add Your First Project</a>
+          </div>
+    {% endif %}
+  </main>
+
+  <style>
+    .section-actions {
+      margin-top: 1rem;
+    }
+
+    .projects-table-container {
+      margin-top: 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .projects-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+    }
+
+    .projects-table thead {
+      background: var(--gradient);
+    }
+
+    .projects-table th {
+      padding: 1.5rem 2rem;
+      text-align: left;
+      font-weight: 600;
+      color: white;
+      font-size: var(--text-lg);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .projects-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .projects-table tbody tr:hover {
+      background: var(--warm-light);
+      transform: translateY(-1px);
+    }
+
+    .projects-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .project-cell {
+      padding: 2rem;
+      vertical-align: top;
+    }
+
+    .project-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 1rem;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(113, 90, 90, .15);
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-title h3 {
+      font-size: var(--text-xl);
+      margin: 0;
+      font-weight: 600;
+      color: var(--text);
+      font-family: 'Playfair Display', serif;
+      line-height: 1.3;
+    }
+
+    .description-cell {
+      padding: 2rem;
+      vertical-align: top;
+      max-width: 500px;
+    }
+
+    .description-cell p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+      font-size: var(--text-base);
+    }
+
+    .actions-cell {
+      padding: 2rem;
+      vertical-align: top;
+      text-align: center;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: white;
+      border-color: #dc2626;
+      padding: 0.75rem 1.5rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+      border-color: #b91c1c;
+      transform: translateY(-1px);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .empty-state h3 {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: var(--text-xl);
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-size: var(--text-base);
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      .projects-table-container {
+        margin: 1rem;
+        border-radius: 1rem;
+      }
+
+      .projects-table th,
+      .projects-table td {
+        padding: 1rem;
+      }
+
+      .project-image {
+        width: 80px;
+        height: 80px;
+      }
+
+      .project-title h3 {
+        font-size: var(--text-lg);
+      }
+
+      .description-cell {
+        max-width: none;
+      }
+
+      .description-cell p {
+        font-size: var(--text-sm);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .projects-table {
+        font-size: var(--text-sm);
+      }
+
+      .projects-table th,
+      .projects-table td {
+        padding: 0.75rem;
+      }
+
+      .project-image {
+        width: 60px;
+        height: 60px;
+      }
+
+      .project-title h3 {
+        font-size: var(--text-base);
+      }
+    }
+  </style>
+{% endblock %}

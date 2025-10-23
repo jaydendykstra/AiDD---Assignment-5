@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}About • Personal Webpage Showcase{% endblock %}
+
+{% block content %}
+  <!-- I created an about page to tell my personal story and background -->
+  <main class="container section">
+    <header class="section-header">
+      <h1>About Me</h1>
+      <p>Background, interests, and what I'm working toward.</p>
+    </header>
+
+    <!-- I created a grid layout with my photo and personal story -->
+    <div class="about-grid">
+      <figure class="profile">
+        <img src="{{ url_for('images_files', filename='jayden-001.jpg') }}" alt="Portrait of Jayden Dykstra" />
+        <figcaption>Jayden Dykstra</figcaption>
+      </figure>
+      <article class="prose">
+        <h2>Hi, I'm Jayden</h2>
+        <p>
+          From the kid who could always fix the family TV to an Informatics graduate of Indiana University's Luddy School of Informatics, Computing, and Engineering, I have turned curiosity into capability, mastering HTML, CSS, JavaScript, Python, Java, SQL, and PHP through minors in Human-Centered Computing and Web Design & Development.
+        </p>
+        <p>
+          Now, as an MS in Information Systems candidate at the Kelley School of Business, I pair that technical depth with business insight while serving clients as a Geek Squad Consultation Agent.
+        </p>
+        <p>
+          Recent work includes co-creating SustainaBite, a real-time analytics platform that uses gamified feedback to encourage students to cut food waste. Projects like this have taught me how to transform data into clear stories and user-centered solutions.
+        </p>
+        <h3>Career Goals</h3>
+        <p>
+          I am pursuing a career in technology consulting where I can help organizations connect strategy and execution and deliver products people love. If you are interested in data-driven innovation, sustainable tech, or simply exchanging ideas about the future of IT, let's connect and explore how we can create solutions that matter.
+        </p>
+        <h3>Highlights</h3>
+        <ul>
+          <li>MSIS Student Ambassador and Graduate Assistant</li>
+          <li>Experience at Geek Squad as a Consultation Agent</li>
+          <li>Passionate about using technology to solve real-world problems</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- I added a photo grid to showcase personal photos with lightbox functionality -->
+    <section class="photo-grid">
+      <div class="grid-container">
+        <img src="{{ url_for('images_files', filename='jayden-003.jpg') }}" alt="Jayden Dykstra" data-full="{{ url_for('images_files', filename='jayden-003.jpg') }}" />
+        <img src="{{ url_for('images_files', filename='jayden-046.jpg') }}" alt="Jayden Dykstra" data-full="{{ url_for('images_files', filename='jayden-046.jpg') }}" />
+        <img src="{{ url_for('images_files', filename='jayden-061.jpg') }}" alt="Jayden Dykstra" data-full="{{ url_for('images_files', filename='jayden-061.jpg') }}" />
+        <img src="{{ url_for('images_files', filename='jayden-090.jpg') }}" alt="Jayden Dykstra" data-full="{{ url_for('images_files', filename='jayden-090.jpg') }}" />
+        <img src="{{ url_for('images_files', filename='jayden-092.jpg') }}" alt="Jayden Dykstra" data-full="{{ url_for('images_files', filename='jayden-092.jpg') }}" />
+        <img src="{{ url_for('images_files', filename='jayden-124.jpg') }}" alt="Jayden Dykstra" data-full="{{ url_for('images_files', filename='jayden-124.jpg') }}" />
+        <img src="{{ url_for('images_files', filename='jayden-127.jpg') }}" alt="Jayden Dykstra" data-full="{{ url_for('images_files', filename='jayden-127.jpg') }}" />
+        <img src="{{ url_for('images_files', filename='jayden-001.jpg') }}" alt="Jayden Dykstra" data-full="{{ url_for('images_files', filename='jayden-001.jpg') }}" />
+      </div>
+    </section>
+
+    <!-- I created a lightbox modal for viewing photos in full size -->
+    <div id="lightbox" class="lightbox">
+      <div class="lightbox-content">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="" />
+        <div class="lightbox-nav">
+          <button class="lightbox-prev" aria-label="Previous image">‹</button>
+          <button class="lightbox-next" aria-label="Next image">›</button>
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock %}

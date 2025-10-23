@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Thank You • Personal Webpage Showcase{% endblock %}
+
+{% block content %}
+  <!-- I created a thank you page to confirm form submission -->
+  <main class="container section">
+    <header class="section-header">
+      <h1>Thank You!</h1>
+      <p>Your message has been submitted. I'll get back to you soon.</p>
+    </header>
+    <!-- I added a button to return to the home page -->
+    <p><a class="btn btn-primary" href="{{ url_for('index') }}">Back to Home</a></p>
+  </main>
+{% endblock %}
